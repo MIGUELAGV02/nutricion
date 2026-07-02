@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutri "MV" - Portal Clínico de Nutrición</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Panel de administración clínica y control nutricional de Nutri 'MV'.">
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <!-- Logo -->
+        <div class="sidebar-logo">
+          <span class="material-symbols-outlined logo-icon">nutrition</span>
+          <h2>Nutri "MV"<span class="brand-dot">.</span></h2>
+        </div>
+        
+        <!-- User Session Profile Card (Pre-filled as Miguel) -->
+        <div class="sidebar-user">
+          <div class="sidebar-user-avatar" id="doctor-avatar">M</div>
+          <div class="sidebar-user-info">
+            <h4 id="doctor-name">Miguel</h4>
+            <p>Nutriólogo Principal</p>
+          </div>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <nav>
+          <ul class="sidebar-menu">
+            <li class="active">
+              <a href="#overview">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="link-text">Panel de Control</span>
+              </a>
+            </li>
+            <li>
+              <a href="#pacientes-section">
+                <span class="material-symbols-outlined">group</span>
+                <span class="link-text">Pacientes</span>
+              </a>
+            </li>
+            <li>
+              <a href="#consultas-section">
+                <span class="material-symbols-outlined">medical_information</span>
+                <span class="link-text">Consultas</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      
+      <!-- Reset / Clear System Data -->
+      <div class="sidebar-footer">
+        <button id="btn-reset-system" class="btn-logout" style="border-color: rgba(239, 68, 68, 0.2); color: #f87171; background-color: rgba(239, 68, 68, 0.05);">
+          <span class="material-symbols-outlined">delete_sweep</span>
+          <span class="link-text">Limpiar Datos</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top header bar -->
+      <header class="main-header">
+        <div class="main-header-title">
+          <h1 id="welcome-text">¡Bienvenido, Dr. Miguel!</h1>
+          <p>Gestión del expediente clínico y control de pacientes</p>
+        </div>
+        <div class="date-indicator">
+          <span class="material-symbols-outlined">calendar_today</span>
+          <span id="current-date-text">Cargando fecha...</span>
+        </div>
+      </header>
+
+      <!-- Stats Cards Row -->
+      <section class="stats-grid" id="overview">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <span class="material-symbols-outlined">person</span>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-patients-count">0</h3>
+            <p>Pacientes Totales</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">
+            <span class="material-symbols-outlined">history_edu</span>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-consultations-count">0</h3>
+            <p>Consultas Registradas</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon" style="background-color: rgba(14, 165, 233, 0.08); color: var(--secondary);">
+            <span class="material-symbols-outlined">monitoring</span>
+          </div>
+          <div class="stat-info">
+            <h3 id="stat-avg-imc">0.0</h3>
+            <p>IMC Promedio</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workspace grid -->
+      <div class="workspace-grid">
+        
+        <!-- COLUMN 1: PATIENTS -->
+        <section id="pacientes-section">
+          <!-- Create Patient Card -->
+          <div class="content-card">
+            <div class="card-header">
+              <h2>
+                <span class="material-symbols-outlined">person_add</span>
+                <span>Pre-registro de Pacientes</span>
+              </h2>
+            </div>
+            
+            <form id="patient-form" novalidate>
+              <div class="form-group">
+                <label for="p-name">Nombre Completo</label>
+                <div class="input-with-icon">
+                  <span class="material-symbols-outlined icon">person</span>
+                  <input type="text" id="p-name" placeholder="Nombre del paciente" required>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="p-age">Edad (años)</label>
+                  <div class="input-with-icon">
+                    <span class="material-symbols-outlined icon">cake</span>
+                    <input type="number" id="p-age" min="1" max="120" placeholder="Ej. 28" required>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label for="p-weight">Peso (kg)</label>
+                  <div class="input-with-icon">
+                    <span class="material-symbols-outlined icon">weight</span>
+                    <input type="number" id="p-weight" step="0.1" min="2" max="500" placeholder="Ej. 72.5" required>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="p-height">Altura (m)</label>
+                <div class="input-with-icon">
+                  <span class="material-symbols-outlined icon">straighten</span>
+                  <input type="number" id="p-height" step="0.01" min="0.5" max="2.5" placeholder="Ej. 1.75" required>
+                </div>
+              </div>
+
+              <!-- Interactive IMC Calculator preview -->
+              <div class="imc-preview-container" id="imc-preview-box" style="display: none;">
+                <span>Cálculo de IMC Proyectado:</span>
+                <span class="imc-preview-val" id="imc-preview-value">--</span>
+                <span class="imc-badge imc-none" id="imc-preview-badge">Sin cálculo</span>
+              </div>
+              
+              <button type="submit" class="btn-primary">
+                <span>Registrar Paciente</span>
+                <span class="material-symbols-outlined">how_to_reg</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Patients List Card -->
+          <div class="content-card">
+            <div class="card-header">
+              <h2>
+                <span class="material-symbols-outlined">group</span>
+                <span>Pacientes Registrados</span>
+              </h2>
+            </div>
+            
+            <div class="scrollable-list" id="patients-list">
+              <!-- Rendered dynamically -->
+              <div class="empty-state">
+                <span class="material-symbols-outlined">group</span>
+                <p>No hay pacientes registrados aún.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLUMN 2: CONSULTATIONS -->
+        <section id="consultas-section">
+          <!-- Create/Edit Consultation Card -->
+          <div class="content-card" id="consultation-form-card">
+            <div class="card-header">
+              <h2 id="consultation-card-title">
+                <span class="material-symbols-outlined">edit_note</span>
+                <span>Registrar Consulta Médica</span>
+              </h2>
+            </div>
+            
+            <form id="consultation-form" novalidate>
+              <!-- Hidden ID field for edit state tracking -->
+              <input type="hidden" id="c-id" value="">
+              
+              <div class="form-group">
+                <label for="c-patient-id">Seleccionar Paciente</label>
+                <div class="input-with-icon">
+                  <span class="material-symbols-outlined icon">person</span>
+                  <select id="c-patient-id" class="select-patient" required>
+                    <option value="" disabled selected>-- Elige un paciente --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="c-date">Fecha de Consulta</label>
+                  <div class="input-with-icon">
+                    <span class="material-symbols-outlined icon">calendar_month</span>
+                    <input type="date" id="c-date" required>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label for="c-time">Hora</label>
+                  <div class="input-with-icon">
+                    <span class="material-symbols-outlined icon">schedule</span>
+                    <input type="time" id="c-time" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="c-evolution">Evolución Clínica</label>
+                <textarea id="c-evolution" rows="3" placeholder="Progreso del paciente, síntomas, cambios observados..." required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="c-dietplan">Plan de Alimentación</label>
+                <textarea id="c-dietplan" rows="3" placeholder="Menú diario, porciones, restricciones, suplementación..." required></textarea>
+              </div>
+              
+              <button type="submit" class="btn-primary" id="btn-consultation-submit">
+                <span>Registrar Consulta</span>
+                <span class="material-symbols-outlined">save</span>
+              </button>
+              
+              <button type="button" class="btn-secondary" id="btn-cancel-edit" style="display: none;">
+                <span>Cancelar Edición</span>
+                <span class="material-symbols-outlined">cancel</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Consultation History Card -->
+          <div class="content-card">
+            <div class="card-header">
+              <h2>
+                <span class="material-symbols-outlined">clinical_notes</span>
+                <span>Historial de Consultas (Cronológico)</span>
+              </h2>
+            </div>
+            
+            <div class="history-feed" id="consultations-history-list">
+              <!-- Rendered dynamically -->
+              <div class="empty-state">
+                <span class="material-symbols-outlined">clinical_notes</span>
+                <p>No se han registrado consultas clínicas aún.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Main Application Script (Offline compatible) -->
+  <script src="js/app.js"></script>
+</body>
+</html>
